@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>srg.accs — premium digital accounts</title>
+<meta name="description" content="Verified premium accounts — streaming, music, gaming, software and AI.">
+<meta name="theme-color" content="#07050b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0712'/><rect x='7' y='7' width='7' height='7' fill='%23a855f7'/><rect x='18' y='7' width='7' height='7' fill='%23a855f7' opacity='.5'/><rect x='7' y='18' width='7' height='7' fill='%23a855f7' opacity='.5'/><rect x='18' y='18' width='7' height='7' fill='%23a855f7'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<a href="#view" class="skip">Skip to content</a>
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="nav wrap">
+    <div class="logo" data-action="nav" data-route="home">
+      <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+      <span>srg<span class="logo-dot">.</span>accs</span>
+    </div>
+    <nav class="nav-links" aria-label="Primary">
+      <a data-action="nav" data-route="home">Home</a>
+      <a data-action="nav" data-route="store">Store</a>
+      <a data-action="nav" data-route="account">Account</a>
+      <a data-action="nav" data-route="admin" id="adminLink" class="hidden">Admin</a>
+    </nav>
+    <div class="nav-right" id="navRight"></div>
+  </div>
+</header>
+
+<nav id="mobileNav" aria-label="Mobile">
+  <a data-action="nav" data-route="home">Home</a>
+  <a data-action="nav" data-route="store">Store</a>
+  <a data-action="nav" data-route="account">Account</a>
+  <a data-action="nav" data-route="admin" id="adminLinkMobile" class="hidden">Admin</a>
+</nav>
+
+<main id="view"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <div class="logo" data-action="nav" data-route="home">
+          <span class="logo-mark"><i></i><i></i><i></i><i></i></span>
+          <span>srg<span class="logo-dot">.</span>accs</span>
+        </div>
+        <p>Premium digital accounts, delivered instantly. Verified stock, honest pricing, real support.</p>
+      </div>
+      <div>
+        <h5>Store</h5>
+        <ul>
+          <li><a data-action="nav" data-route="store">All products</a></li>
+          <li><a data-action="filter-go" data-cat="Streaming">Streaming</a></li>
+          <li><a data-action="filter-go" data-cat="Gaming">Gaming</a></li>
+          <li><a data-action="filter-go" data-cat="AI Tools">AI tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Account</h5>
+        <ul>
+          <li><a data-action="nav" data-route="account">My orders</a></li>
+          <li><a data-action="auth" data-mode="login">Log in</a></li>
+          <li><a data-action="auth" data-mode="signup">Sign up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a>Discord server</a></li>
+          <li><a>Telegram</a></li>
+          <li><a>help@srg.accs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 srg.accs — all rights reserved</span>
+      <span>powered by node · sqlite · sharp</span>
+    </div>
+  </div>
+</footer>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Cart">
+  <div class="drawer-backdrop" data-action="close-cart"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <h3>Your cart</h3>
+      <button class="x-btn" data-action="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </div>
+</aside>
+
+<div class="modal" id="authModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-action="close-modal"></div>
+  <div class="modal-card">
+    <button class="modal-x" data-action="close-modal" aria-label="Close">✕</button>
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" data-authtab="login" role="tab">Log in</button>
+      <button class="auth-tab" data-authtab="signup" role="tab">Sign up</button>
+    </div>
+    <h3 class="auth-title" id="authTitle">Welcome back</h3>
+    <p class="auth-desc" id="authDesc">Log in to track orders and check out faster.</p>
+    <div class="form-error" id="authError" role="alert"></div>
+    <form id="authForm" novalidate>
+      <div class="field signup-only hidden">
+        <label for="af-name">Name</label>
+        <input id="af-name" name="name" type="text" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="af-email">Email</label>
+        <input id="af-email" name="email" type="email" placeholder="you@email.com" data-autofocus autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="af-pass">Password</label>
+        <input id="af-pass" name="password" type="password" placeholder="••••••••" autocomplete="current-password">
+        <p class="field-hint" id="pwHint"></p>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="authSubmit">Log in</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-action="close-modal"></div>
+  <div class="modal-card wide" id="productCard"></div>
+</div>
+
+<div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-action="close-modal"></div>
+  <div class="modal-card wide" id="checkoutCard"></div>
+</div>
+
+<div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-backdrop" data-action="close-modal"></div>
+  <div class="modal-card wide" id="orderCard"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>
